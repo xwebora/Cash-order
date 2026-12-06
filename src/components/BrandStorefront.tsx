@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { ArrowRight, Search, FileText, SlidersHorizontal } from 'lucide-react';
 import { BrandId, BrandMeta, Product } from '../types/catalog';
 import { ProductCard } from './ProductCard';
+import { assetUrl } from '../utils/assetUrl';
 
 interface BrandStorefrontProps {
   brand: BrandMeta;
@@ -181,7 +182,7 @@ export const BrandStorefront: React.FC<BrandStorefrontProps> = ({
               <div className="flex items-center gap-3 flex-wrap">
                 {brand.logoImage && (
                   <img
-                    src={brand.logoImage}
+                    src={assetUrl(brand.logoImage)}
                     alt={`${brand.name} logo`}
                     referrerPolicy="no-referrer"
                     className="h-10 sm:h-12 w-auto max-w-[140px] object-contain bg-white border border-neutral-100 rounded-lg px-2 py-1"
@@ -218,7 +219,7 @@ export const BrandStorefront: React.FC<BrandStorefrontProps> = ({
 
               {brand.pdfPath && (
                 <a
-                  href={brand.pdfPath}
+                  href={assetUrl(brand.pdfPath)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-300 text-xs font-semibold text-neutral-800 hover:bg-neutral-50 transition-colors whitespace-nowrap shrink-0"
@@ -234,7 +235,7 @@ export const BrandStorefront: React.FC<BrandStorefrontProps> = ({
           <div className="lg:col-span-5 relative h-48 sm:min-h-[280px] lg:min-h-[380px] bg-neutral-100 order-1 lg:order-2">
             {brand.heroImage ? (
               <img
-                src={brand.heroImage}
+                src={assetUrl(brand.heroImage)}
                 alt={brand.name}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover lg:absolute lg:inset-0"
@@ -246,7 +247,7 @@ export const BrandStorefront: React.FC<BrandStorefrontProps> = ({
               >
                 {brand.logoImage && (
                   <img
-                    src={brand.logoImage}
+                    src={assetUrl(brand.logoImage)}
                     alt={brand.name}
                     className="h-16 w-auto object-contain mb-3 bg-white/95 rounded-xl p-2"
                   />
