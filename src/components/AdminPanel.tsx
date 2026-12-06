@@ -38,6 +38,7 @@ import { deepClone } from '../data/cmsStore';
 import { IRAQ_19_GOVERNORATES } from '../data/iraqMapPaths';
 import { ImageUploader } from './ImageUploader';
 import { BackgroundCropModal } from './BackgroundCropModal';
+import { assetUrl } from '../utils/assetUrl';
 import heroBackdropImg from '../assets/images/dermocosmetic_hero_backdrop_1796282223430.jpg';
 
 type AdminSection = 'overview' | 'brands' | 'products' | 'texts' | 'hq' | 'reps';
@@ -1000,13 +1001,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               >
                                 {b.logoImage ? (
                                   <img
-                                    src={b.logoImage}
+                                    src={assetUrl(b.logoImage)}
                                     alt={b.name}
                                     className="w-full h-full object-contain p-1.5"
                                   />
                                 ) : b.heroImage ? (
                                   <img
-                                    src={b.heroImage}
+                                    src={assetUrl(b.heroImage)}
                                     alt={b.name}
                                     className="w-full h-full object-cover"
                                   />
@@ -1236,7 +1237,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               <div className="w-12 h-12 rounded-lg border border-neutral-200 bg-white p-1 flex items-center justify-center shrink-0">
                                 {p.image ? (
                                   <img
-                                    src={p.image}
+                                    src={assetUrl(p.image)}
                                     alt={p.name}
                                     className="w-full h-full object-contain"
                                   />
@@ -1450,7 +1451,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         {hasHeroImage && (
                           <>
                             <img
-                              src={cmsState.siteCopy.heroBackground}
+                              src={assetUrl(cmsState.siteCopy.heroBackground)}
                               alt="معاينة خلفية السلايدات"
                               referrerPolicy="no-referrer"
                               style={{
