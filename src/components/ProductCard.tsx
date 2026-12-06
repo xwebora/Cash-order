@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Minus, Eye } from 'lucide-react';
 import { Product } from '../types/catalog';
 import { formatIQD } from '../data/catalog';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ProductCardProps {
   product: Product;
@@ -47,7 +48,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       >
         {!imgError ? (
           <img
-            src={product.image}
+            src={assetUrl(product.image)}
             alt={product.name}
             loading="lazy"
             referrerPolicy="no-referrer"
