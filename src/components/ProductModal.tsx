@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X, Plus, Minus, Check, ArrowLeft } from 'lucide-react';
 import { Product, BrandMeta } from '../types/catalog';
 import { formatIQD } from '../data/catalog';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ProductModalProps {
   product: Product | null;
@@ -85,7 +86,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           {/* Product Visual */}
           <div className="bg-white p-6 sm:p-8 md:p-10 flex items-center justify-center border-b md:border-b-0 md:border-l border-neutral-100 min-h-[220px] sm:min-h-[320px]">
             <img
-              src={product.image}
+              src={assetUrl(product.image)}
               alt={product.name}
               referrerPolicy="no-referrer"
               className="w-full max-w-[230px] sm:max-w-[340px] aspect-square object-contain"
@@ -226,7 +227,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   className="flex items-center gap-3 p-2.5 rounded-xl border border-neutral-200/80 hover:border-neutral-400 text-right transition-colors cursor-pointer bg-[#FAF9F7]/50"
                 >
                   <img
-                    src={item.image}
+                    src={assetUrl(item.image)}
                     alt={item.name}
                     className="w-12 h-12 object-contain bg-white rounded p-1 shrink-0"
                   />
