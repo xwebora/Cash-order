@@ -21,6 +21,7 @@ import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
 import { AdminPanel } from './components/AdminPanel';
+import { assetUrl } from './utils/assetUrl';
 
 type MobileTab = 'agencies' | 'sales' | 'admin';
 const MOBILE_TAB_ORDER: Record<MobileTab, number> = {
@@ -400,7 +401,7 @@ export default function App() {
               <div dir="ltr" className="flex items-center justify-center gap-2.5 h-8 lg:h-9 max-w-full">
                 {siteCopy.companyLogo ? (
                   <img
-                    src={siteCopy.companyLogo}
+                    src={assetUrl(siteCopy.companyLogo)}
                     alt={hq.companyNameAr || siteCopy.siteName}
                     referrerPolicy="no-referrer"
                     className="block h-8 lg:h-9 w-auto max-w-[136px] lg:max-w-[148px] object-contain object-center shrink-0"
@@ -408,7 +409,7 @@ export default function App() {
                 ) : (
                   <div className="w-[112px] h-8 lg:w-[130px] lg:h-9 overflow-hidden shrink-0">
                     <img
-                      src="/assets/aistudio/22Artboard_2-8_b5bf2952.png"
+                      src={assetUrl('/assets/aistudio/22Artboard_2-8_b5bf2952.png')}
                       alt={hq.companyNameAr || 'MED LAND company'}
                       referrerPolicy="no-referrer"
                       className="block w-full h-full object-cover object-center"
@@ -555,7 +556,7 @@ export default function App() {
                     {siteCopy.heroBackground && siteCopy.heroBackground !== 'none' && (
                       <>
                         <img
-                          src={siteCopy.heroBackground}
+                          src={assetUrl(siteCopy.heroBackground)}
                           alt=""
                           aria-hidden="true"
                           draggable={false}
@@ -719,7 +720,7 @@ export default function App() {
                               {/* Cover Photography */}
                               {b.heroImage ? (
                                 <img
-                                  src={b.heroImage}
+                                  src={assetUrl(b.heroImage)}
                                   alt={b.name}
                                   draggable={false}
                                   referrerPolicy="no-referrer"
@@ -847,7 +848,7 @@ export default function App() {
                           >
                             {brand.heroImage ? (
                               <img
-                                src={brand.heroImage}
+                                src={assetUrl(brand.heroImage)}
                                 alt={brand.name}
                                 referrerPolicy="no-referrer"
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -862,7 +863,7 @@ export default function App() {
                             <div className="absolute bottom-2.5 right-2.5 left-2.5 sm:bottom-4 sm:right-4 sm:left-4 flex flex-col items-center justify-center text-center text-white gap-1.5 sm:gap-2">
                               {brand.logoImage && (
                                 <img
-                                  src={brand.logoImage}
+                                  src={assetUrl(brand.logoImage)}
                                   alt={brand.name}
                                   referrerPolicy="no-referrer"
                                   className="h-6 sm:h-9 w-auto max-w-[80px] sm:max-w-[100px] object-contain bg-white/95 rounded-md sm:rounded-lg px-2 py-0.5 sm:px-2.5 sm:py-1 shrink-0"
@@ -941,7 +942,7 @@ export default function App() {
                 {siteCopy.companyLogo && (
                   <div className="h-9 sm:h-10 max-w-[120px] bg-white/95 rounded-lg px-2.5 py-1 flex items-center justify-center shrink-0">
                     <img
-                      src={siteCopy.companyLogo}
+                      src={assetUrl(siteCopy.companyLogo)}
                       alt={hq.companyNameAr}
                       referrerPolicy="no-referrer"
                       className="max-h-full max-w-full w-auto h-auto object-contain object-center"
