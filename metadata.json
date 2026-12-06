@@ -1,0 +1,6 @@
+{
+  "name": "ميدلاند للوكالات الجلدية — Medland Iraq",
+  "description": "المنصة الرسمية لكتالوج الطلبية النقدية 2026 لشركة ميدلاند، الوكيل والموزع الحصري المعتمد لعلامات Avène و Primaderm و Bioderma في العراق.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

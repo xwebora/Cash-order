@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    --font-display: "Cormorant Garamond", "IBM Plex Sans Arabic", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF9F7;
+    color: #14171A;
+    font-feature-settings: "kern" 1;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-brand-avene {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.font-brand-primaderm {
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.font-brand-bioderma {
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.font-brand-default {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@keyframes mobileTabSlideNext {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobileTabSlidePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobileTabFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .mobile-tab-next {
+    animation: mobileTabSlideNext 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-tab-prev {
+    animation: mobileTabSlidePrev 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-tab-up {
+    animation: mobileTabFadeUp 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-tab-next,
+  .mobile-tab-prev,
+  .mobile-tab-up {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
